@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Conceptual - Gerente de Proyecto</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0b0e14;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 30px 10px;
+    min-height: 100vh;
+  }
+  .container {
+    max-width: 1400px;
+    width: 100%;
+    background: radial-gradient(ellipse at center, #141a24 0%, #0b0e14 80%);
+    border-radius: 28px;
+    padding: 30px 20px 50px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+  h1 {
+    text-align: center;
+    font-weight: 300;
+    font-size: 2.2rem;
+    letter-spacing: 4px;
+    color: #b8c9e6;
+    margin-bottom: 10px;
+    text-shadow: 0 0 40px rgba(80, 160, 255, 0.15);
+  }
+  h1 small {
+    display: block;
+    font-size: 0.85rem;
+    letter-spacing: 8px;
+    color: #5a7a9a;
+    margin-top: 4px;
+    font-weight: 400;
+  }
+  svg { display: block; margin: 0 auto; width: 100%; height: auto; }
+
+  /* Tooltip */
+  .tooltip-box {
+    display: none;
+    position: fixed;
+    max-width: 320px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 16px 20px;
+    color: #d1dbe8;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+    backdrop-filter: blur(12px);
+    pointer-events: none;
+    z-index: 999;
+  }
+  .tooltip-box strong {
+    color: #7bb8ff;
+    font-weight: 600;
+    display: block;
+    font-size: 1rem;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #2a3a4e;
+    padding-bottom: 6px;
+  }
+  .tooltip-box.visible { display: block; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    margin: 30px 10px 10px;
+    padding: 18px 24px;
+    background: rgba(20, 26, 36, 0.7);
+    border-radius: 14px;
+    border: 1px solid #1e2a38;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #8a9eb8;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+  }
+  .legend-item .line {
+    width: 32px;
+    height: 3px;
+    border-radius: 3px;
+  }
+  .legend-item .line.dashed { border-top: 2px dashed; height: 0; width: 32px; background: transparent; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>GERENTE DE PROYECTO<small>MAPEO CONCEPTUAL — ROL · RESPONSABILIDADES · COMPETENCIAS</small></h1>
+
+  <svg viewBox="0 0 1300 920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Filtros de brillo y sombra -->
+      <filter id="shadowNodo" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="3" stdDeviation="8" flood-color="#000" flood-opacity="0.5"/>
+      </filter>
+      <filter id="glowCenter" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#3b82f6" flood-opacity="0.35"/>
+      </filter>
+      <filter id="glowResp" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#f59e0b" flood-opacity="0.25"/>
+      </filter>
+      <filter id="glowSkill" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="0" stdDeviation="10" flood-color="#10b981" flood-opacity="0.25"/>
+      </filter>
+      <filter id="glowSub" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#6366f1" flood-opacity="0.2"/>
+      </filter>
+
+      <!-- Gradientes -->
+      <linearGradient id="gradCenter" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#2563eb"/>
+        <stop offset="100%" stop-color="#7c3aed"/>
+      </linearGradient>
+      <linearGradient id="gradResp" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f59e0b"/>
+        <stop offset="100%" stop-color="#d97706"/>
+      </linearGradient>
+      <linearGradient id="gradSkill" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#10b981"/>
+        <stop offset="100%" stop-color="#059669"/>
+      </linearGradient>
+      <linearGradient id="gradSubR" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f97316"/>
+        <stop offset="100%" stop-color="#ea580c"/>
+      </linearGradient>
+      <linearGradient id="gradSubS" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#14b8a6"/>
+        <stop offset="100%" stop-color="#0d9488"/>
+      </linearGradient>
+      <linearGradient id="gradSub2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#6366f1"/>
+        <stop offset="100%" stop-color="#4f46e5"/>
+      </linearGradient>
+
+      <!-- Marcadores de flecha -->
+      <marker id="arrowAmber" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#f59e0b"/>
+      </marker>
+      <marker id="arrowGreen" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#10b981"/>
+      </marker>
+      <marker id="arrowBlue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#3b82f6"/>
+      </marker>
+      <marker id="arrowIndigo" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+        <polygon points="0 0, 10 3.5, 0 7" fill="#6366f1"/>
+      </marker>
+    </defs>
+
+    <!-- ==================== LÍNEAS ==================== -->
+
+    <!-- Centro → RESPONSABILIDADES (lado izquierdo) -->
+    <path d="M 540,440 C 400,320 380,210 330,175" stroke="#f59e0b" stroke-width="2.5" fill="none" marker-end="url(#arrowAmber)" opacity="0.7"/>
+    <path d="M 540,450 C 390,360 360,300 330,295" stroke="#f59e0b" stroke-width="2.5" fill="none" marker-end="url(#arrowAmber)" opacity="0.7"/>
+    <path d="M 545,460 C 400,400 360,370 330,380" stroke="#f59e0b" stroke-width="2.5" fill="none" marker-end="url(#arrowAmber)" opacity="0.7"/>
+    <path d="M 550,470 C 410,440 370,430 335,445" stroke="#f59e0b" stroke-width="2.5" fill="none" marker-end="url(#arrowAmber)" opacity="0.7"/>
+
+    <!-- Centro → HABILIDADES (lado derecho) -->
+    <path d="M 740,440 C 880,320 900,210 950,175" stroke="#10b981" stroke-width="2.5" fill="none" marker-end="url(#arrowGreen)" opacity="0.7"/>
+    <path d="M 740,450 C 890,360 920,300 950,295" stroke="#10b981" stroke-width="2.5" fill="none" marker-end="url(#arrowGreen)" opacity="0.7"/>
+    <path d="M 735,460 C 880,400 920,370 950,380" stroke="#10b981" stroke-width="2.5" fill="none" marker-end="url(#arrowGreen)" opacity="0.7"/>
+    <path d="M 730,470 C 870,440 910,430 945,445" stroke="#10b981" stroke-width="2.5" fill="none" marker-end="url(#arrowGreen)" opacity="0.7"/>
+
+    <!-- RESP → Subresponsabilidades -->
+    <path d="M 330,195 C 230,195 200,170 180,115" stroke="#f97316" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+    <path d="M 330,215 C 240,230 200,220 170,205" stroke="#f97316" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+    <path d="M 330,295 C 240,295 210,280 180,275" stroke="#f97316" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+    <path d="M 330,315 C 240,320 210,310 180,330" stroke="#f97316" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+    <path d="M 330,380 C 240,390 210,390 180,400" stroke="#f97316" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+    <path d="M 330,400 C 240,425 210,435 180,455" stroke="#f97316" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+    <path d="M 330,445 C 240,460 210,470 180,510" stroke="#f97316" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+    <path d="M 330,460 C 240,490 210,500 190,530" stroke="#f97316" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+
+    <!-- SKILLS → Subhabilidades -->
+    <path d="M 950,195 C 1050,195 1080,170 1100,115" stroke="#14b8a6" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+    <path d="M 950,215 C 1040,230 1080,220 1110,205" stroke="#14b8a6" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+    <path d="M 950,295 C 1040,295 1070,280 1100,275" stroke="#14b8a6" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+    <path d="M 950,315 C 1040,320 1070,310 1100,330" stroke="#14b8a6" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+    <path d="M 950,380 C 1050,390 1080,390 1100,400" stroke="#14b8a6" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+    <path d="M 950,400 C 1040,425 1080,435 1100,455" stroke="#14b8a6" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+    <path d="M 950,445 C 1050,460 1080,470 1100,510" stroke="#14b8a6" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+    <path d="M 950,460 C 1040,490 1080,500 1100,530" stroke="#14b8a6" stroke-width="1.8" fill="none" marker-end="url(#arrowIndigo)" opacity="0.6"/>
+
+    <!-- ==================== NODO CENTRAL ==================== -->
+    <g filter="url(#glowCenter)" class="nodo" data-info="<strong>Gerente de Proyecto</strong>Profesional responsable de planificar, ejecutar y cerrar proyectos. Articula equipos, recursos, tiempos y expectativas para alcanzar los objetivos definidos dentro de las restricciones de alcance, costo y calidad. Actúa como líder, facilitador y nexo entre el equipo técnico y los stakeholders.">
+      <circle cx="640" cy="420" r="88" fill="url(#gradCenter)" stroke="#60a5fa" stroke-width="2.5"/>
+      <circle cx="640" cy="420" r="82" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="12"/>
+      <text x="640" y="398" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" letter-spacing="1">GERENTE DE</text>
+      <text x="640" y="422" text-anchor="middle" fill="#fff" font-size="16" font-weight="700" letter-spacing="1">PROYECTO</text>
+      <text x="640" y="446" text-anchor="middle" fill="rgba(255,255,255,0.55)" font-size="9" letter-spacing="2">PROJECT MANAGER</text>
+    </g>
+
+    <!-- ==================== RESPONSABILIDADES ==================== -->
+    <g filter="url(#glowResp)" class="nodo" data-info="<strong>Responsabilidades Clave</strong>Conjunto de funciones esenciales que el gerente de proyecto debe ejercer para garantizar el éxito del proyecto. Abarcan desde la planificación inicial hasta el cierre formal, incluyendo el manejo de equipos, recursos y comunicación con los interesados.">
+      <rect x="220" y="145" width="220" height="56" rx="28" fill="url(#gradResp)" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="330" y="170" text-anchor="middle" fill="#1c1917" font-size="11" font-weight="700" letter-spacing="2">RESPONSABILIDADES</text>
+      <text x="330" y="188" text-anchor="middle" fill="rgba(28,25,23,0.7)" font-size="9" letter-spacing="1.5">CLAVE</text>
+    </g>
+
+    <!-- Sub-nodos de Responsabilidades -->
+    <!-- 1. Planificación -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Planificación</strong>Define la hoja de ruta del proyecto: cronogramas, hitos, entregas, recursos y dependencias. Incluye la creación del plan de proyecto, WBS (Work Breakdown Structure) y la línea base de tiempo. Una buena planificación reduce la incertidumbre y permite anticipar cuellos de botella.">
+      <rect x="68" y="80" width="170" height="44" rx="22" fill="url(#gradSubR)" stroke="#fdba74" stroke-width="1.2"/>
+      <text x="153" y="106" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">📋 Planificación</text>
+    </g>
+
+    <!-- 2. Stakeholders -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Gestión de Stakeholders</strong>Identifica, analiza y gestiona las expectativas de todas las partes interesadas (clientes, patrocinadores, equipo, usuarios finales). Implica comunicación constante, mapeo de influencia/interés y negociación para alinear intereses y minimizar resistencia al cambio.">
+      <rect x="55" y="178" width="195" height="44" rx="22" fill="url(#gradSubR)" stroke="#fdba74" stroke-width="1.2"/>
+      <text x="153" y="204" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">👥 Stakeholders</text>
+    </g>
+
+    <!-- 3. Alcance y Costo -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Alcance y Costo</strong>Gestiona el alcance definiendo qué está incluido y excluido del proyecto (scope statement). Controla el costo mediante estimaciones, presupuestos, seguimiento de gastos y gestión del valor ganado (EVM). Evita el scope creep y asegura rentabilidad.">
+      <rect x="45" y="248" width="215" height="44" rx="22" fill="url(#gradSubR)" stroke="#fdba74" stroke-width="1.2"/>
+      <text x="153" y="274" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">📐 Alcance y Costo</text>
+    </g>
+
+    <!-- 4. Seguimiento -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Seguimiento y Control</strong>Monitorea continuamente el progreso del proyecto contra la línea base. Usa indicadores KPI como SPI (Schedule Performance Index) y CPI (Cost Performance Index). Realiza reuniones de seguimiento, informes de estado y análisis de variaciones para tomar acciones correctivas.">
+      <rect x="55" y="303" width="195" height="44" rx="22" fill="url(#gradSubR)" stroke="#fdba74" stroke-width="1.2"/>
+      <text x="153" y="329" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">📊 Seguimiento</text>
+    </g>
+
+    <!-- 5. Coordinación -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Coordinación de Equipos</strong>Articula el trabajo entre diferentes áreas, departamentos o proveedores externos. Facilita la comunicación, resuelve conflictos, asigna tareas y asegura que todos los miembros del equipo tengan claro su rol y responsabilidades en cada fase del proyecto.">
+      <rect x="55" y="370" width="195" height="44" rx="22" fill="url(#gradSubR)" stroke="#fdba74" stroke-width="1.2"/>
+      <text x="153" y="396" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">🤝 Coordinación</text>
+    </g>
+
+    <!-- 6. Liderazgo -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Liderazgo del Equipo</strong>Inspira, motiva y guía al equipo hacia el logro de los objetivos del proyecto. Incluye la resolución de conflictos, la toma de decisiones difíciles, el empoderamiento de los miembros y la creación de un ambiente de trabajo colaborativo y de alto rendimiento.">
+      <rect x="68" y="428" width="170" height="44" rx="22" fill="url(#gradSubR)" stroke="#fdba74" stroke-width="1.2"/>
+      <text x="153" y="454" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">🚀 Liderazgo</text>
+    </g>
+
+    <!-- 7. Gestión de Riesgos -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Gestión de Riesgos</strong>Identifica, analiza, prioriza y mitiga los riesgos que pueden afectar el proyecto. Incluye la creación de un plan de respuesta a riesgos (evitar, transferir, mitigar, aceptar) y el monitoreo continuo de riesgos residuales y emergentes durante todo el ciclo de vida.">
+      <rect x="45" y="483" width="215" height="44" rx="22" fill="url(#gradSubR)" stroke="#fdba74" stroke-width="1.2"/>
+      <text x="153" y="509" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">⚠️ Gestión de Riesgos</text>
+    </g>
+
+    <!-- 8. Control -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Control de Calidad</strong>Verifica que los entregables cumplan con los estándares y criterios de aceptación definidos. Implementa procesos de aseguramiento de calidad (QA) y control de calidad (QC), realiza auditorías y gestiona solicitudes de cambio a través de un proceso formal de control de cambios.">
+      <rect x="75" y="540" width="155" height="44" rx="22" fill="url(#gradSubR)" stroke="#fdba74" stroke-width="1.2"/>
+      <text x="153" y="566" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">✅ Control</text>
+    </g>
+
+    <!-- ==================== HABILIDADES Y COMPETENCIAS ==================== -->
+    <g filter="url(#glowSkill)" class="nodo" data-info="<strong>Habilidades y Competencias</strong>Conjunto de capacidades técnicas, metodológicas y blandas que el gerente de proyecto debe dominar. Estas competencias le permiten ejecutar sus responsabilidades de manera efectiva y adaptarse a entornos complejos y cambiantes.">
+      <rect x="860" y="145" width="180" height="56" rx="28" fill="url(#gradSkill)" stroke="#34d399" stroke-width="1.5"/>
+      <text x="950" y="170" text-anchor="middle" fill="#052e16" font-size="11" font-weight="700" letter-spacing="2">HABILIDADES Y</text>
+      <text x="950" y="188" text-anchor="middle" fill="rgba(5,46,22,0.7)" font-size="9" letter-spacing="1.5">COMPETENCIAS</text>
+    </g>
+
+    <!-- Sub-nodos de Habilidades -->
+    <!-- 1. Liderazgo -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Liderazgo y Visión Estratégica</strong>Capacidad de inspirar, influir y guiar al equipo hacia una visión compartida. Incluye inteligencia emocional, empatía, comunicación asertiva, delegación efectiva y la habilidad de tomar decisiones difíciles bajo presión. El líder de proyecto marca la dirección y construye confianza.">
+      <rect x="1050" y="80" width="165" height="44" rx="22" fill="url(#gradSubS)" stroke="#5eead4" stroke-width="1.2"/>
+      <text x="1133" y="106" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">🧭 Liderazgo</text>
+    </g>
+
+    <!-- 2. Organización -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Organización y Gestión del Tiempo</strong>Habilidad para estructurar el trabajo, priorizar tareas, gestionar el tiempo propio y del equipo, y mantener el orden ante la complejidad. Implica el uso de herramientas como cronogramas, tableros Kanban, matrices de priorización y técnicas como time blocking.">
+      <rect x="1038" y="178" width="190" height="44" rx="22" fill="url(#gradSubS)" stroke="#5eead4" stroke-width="1.2"/>
+      <text x="1133" y="204" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">📁 Organización</text>
+    </g>
+
+    <!-- 3. Metodologías Ágiles -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Metodologías Ágiles (Scrum, Kanban)</strong>Dominio de marcos de trabajo ágiles como Scrum (sprints, ceremonias, artefactos) y Kanban (flujo continuo, WIP). Capacidad de adaptar la metodología al contexto del proyecto, fomentar la autoorganización del equipo y entregar valor incremental de forma iterativa.">
+      <rect x="1020" y="248" width="225" height="44" rx="22" fill="url(#gradSubS)" stroke="#5eead4" stroke-width="1.2"/>
+      <text x="1133" y="274" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">🔄 Metodologías Ágiles</text>
+    </g>
+
+    <!-- 4. Comunicación -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Comunicación Efectiva</strong>Habilidad para transmitir ideas con claridad y adaptar el mensaje según la audiencia (equipo técnico, ejecutivos, clientes). Incluye escucha activa, comunicación verbal y escrita, presentaciones efectivas, reporting y la capacidad de facilitar reuniones productivas y negociaciones.">
+      <rect x="1030" y="303" width="205" height="44" rx="22" fill="url(#gradSubS)" stroke="#5eead4" stroke-width="1.2"/>
+      <text x="1133" y="329" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">💬 Comunicación</text>
+    </g>
+
+    <!-- 5. Negociación -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Negociación y Resolución de Conflictos</strong>Capacidad de encontrar soluciones ganar-ganar en situaciones de intereses divergentes. Incluye técnicas de negociación distributiva e integrativa, manejo de conflictos interpersonales, mediación entre partes y la habilidad de lograr acuerdos sin dañar relaciones.">
+      <rect x="1030" y="370" width="205" height="44" rx="22" fill="url(#gradSubS)" stroke="#5eead4" stroke-width="1.2"/>
+      <text x="1133" y="396" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">🤝 Negociación</text>
+    </g>
+
+    <!-- 6. Pensamiento Analítico -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Pensamiento Analítico y Toma de Decisiones</strong>Capacidad de analizar datos, identificar patrones, evaluar alternativas y tomar decisiones informadas. Incluye el uso de herramientas como análisis FODA, árboles de decisión, valor esperado, análisis de costo-beneficio y técnicas de gestión de riesgos cuantitativas.">
+      <rect x="1020" y="428" width="225" height="44" rx="22" fill="url(#gradSubS)" stroke="#5eead4" stroke-width="1.2"/>
+      <text x="1133" y="454" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">🧠 Pensamiento Analítico</text>
+    </g>
+
+    <!-- 7. Gestión de Personas -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Gestión de Personas y Talentos</strong>Habilidad para formar, desarrollar y retener talento dentro del equipo. Incluye evaluación del desempeño, feedback constructivo, mentoría, identificación de fortalezas y debilidades, y la creación de un ambiente de trabajo inclusivo y motivador que potencie la productividad.">
+      <rect x="1030" y="483" width="205" height="44" rx="22" fill="url(#gradSubS)" stroke="#5eead4" stroke-width="1.2"/>
+      <text x="1133" y="509" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">👥 Gestión de Personas</text>
+    </g>
+
+    <!-- 8. Adaptabilidad -->
+    <g filter="url(#glowSub)" class="nodo sub" data-info="<strong>Adaptabilidad y Resiliencia</strong>Capacidad de ajustarse rápidamente a cambios en el entorno, requisitos, recursos o prioridades del proyecto. Incluye flexibilidad cognitiva, manejo del estrés, aprendizaje continuo, mentalidad de crecimiento y la habilidad de mantener la calma y la efectividad ante la incertidumbre.">
+      <rect x="1045" y="540" width="175" height="44" rx="22" fill="url(#gradSubS)" stroke="#5eead4" stroke-width="1.2"/>
+      <text x="1133" y="566" text-anchor="middle" fill="#fff" font-size="12" font-weight="600">🔄 Adaptabilidad</text>
+    </g>
+
+  </svg>
+
+  <!-- Leyenda -->
+  <div class="legend">
+    <div class="legend-item">
+      <div class="line" style="background:linear-gradient(90deg,#2563eb,#7c3aed);"></div>
+      Rol Central
+    </div>
+    <div class="legend-item">
+      <div class="line" style="background:linear-gradient(90deg,#f59e0b,#d97706);"></div>
+      Responsabilidades
+    </div>
+    <div class="legend-item">
+      <div class="line" style="background:linear-gradient(90deg,#f97316,#ea580c);"></div>
+      Sub-responsabilidades
+    </div>
+    <div class="legend-item">
+      <div class="line" style="background:linear-gradient(90deg,#10b981,#059669);"></div>
+      Habilidades y Competencias
+    </div>
+    <div class="legend-item">
+      <div class="line" style="background:linear-gradient(90deg,#14b8a6,#0d9488);"></div>
+      Sub-competencias
+    </div>
+  </div>
+
+  <p style="text-align:center;color:#3a4a5e;font-size:0.7rem;margin-top:14px;letter-spacing:2px;">Pasa el cursor sobre cualquier nodo para ver su definición detallada</p>
+</div>
+
+<div class="tooltip-box" id="tooltip"></div>
+
+<script>
+  (function() {
+    var tooltip = document.getElementById('tooltip');
+    var nodes = document.querySelectorAll('.nodo');
+
+    nodes.forEach(function(el) {
+      el.addEventListener('mouseenter', function(e) {
+        var info = el.getAttribute('data-info');
+        if (!info) return;
+        tooltip.innerHTML = info;
+        tooltip.classList.add('visible');
+      });
+      el.addEventListener('mousemove', function(e) {
+        var x = e.clientX + 18;
+        var y = e.clientY - 10;
+        var tw = tooltip.offsetWidth;
+        var th = tooltip.offsetHeight;
+        var ww = window.innerWidth;
+        var wh = window.innerHeight;
+        if (x + tw > ww - 10) x = e.clientX - tw - 18;
+        if (y + th > wh - 10) y = wh - th - 10;
+        if (y < 10) y = 10;
+        tooltip.style.left = x + 'px';
+        tooltip.style.top = y + 'px';
+      });
+      el.addEventListener('mouseleave', function() {
+        tooltip.classList.remove('visible');
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
